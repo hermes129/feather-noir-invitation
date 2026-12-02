@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#1c1c1c" />
+    <title>Charlotte &amp; Theodore / Wedding Invitation</title>
+    <meta name="description" content="Charlotte and Theodore are getting married on Saturday 5 June 2027. Placeholder invitation." />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  </head>
+  <body>
+    <main class="card" id="main">
+      <!-- Feathers drift across the dark sections. Decorative only. -->
+      <div class="feathers" id="feathers" aria-hidden="true"></div>
+      <div class="feathers feathers--front" id="feathers-front" aria-hidden="true"></div>
+
+      <p class="masthead">Wedding<br />invitation</p>
+
+      <section class="hero" aria-labelledby="names">
+        <div class="hero__light">
+          <span class="hero__amp" aria-hidden="true">&amp;</span>
+          <h1 class="hero__names" id="names">
+            <span>Charlotte</span>
+            <span class="sr-only">and</span>
+            <span>Theodore</span>
+          </h1>
+        </div>
+        <img class="hero__hands" src="./assets/hands-reach.webp" alt="" width="1100" height="1473" />
+        <div class="hero__day">
+          <p class="hero__label">Wedding day</p>
+          <p class="hero__date"><time datetime="2027-06-05">05/06/2027</time></p>
+        </div>
+      </section>
+
+      <section class="greeting reveal" aria-labelledby="greeting-title">
+        <h2 class="deco" id="greeting-title">Dear guests!</h2>
+        <p class="smallcaps">We would be delighted to welcome you to the celebration of our wedding.</p>
+      </section>
+
+      <section class="torn location reveal" aria-labelledby="location-title">
+        <h2 class="deco deco--dark" id="location-title">Location</h2>
+        <img class="location__drawing" src="./assets/venue-drawing.webp" alt="Line drawing of a neoclassical manor house with a columned portico" width="1400" height="781" loading="lazy" />
+        <p class="location__lead">We look forward to seeing you at</p>
+        <p class="smallcaps smallcaps--dark">Hartwell Manor<br />12 Elm Row, Oxfordshire</p>
+        <a class="button button--dark" href="https://www.google.com/maps" target="_blank" rel="noopener">Open the map</a>
+      </section>
+
+      <section class="timing" aria-labelledby="timing-title">
+        <h2 class="deco reveal" id="timing-title">Timing</h2>
+        <ol class="timeline">
+          <li class="reveal"><time datetime="2027-06-05T15:30">15:30</time><span>Guests arrive</span></li>
+          <li class="reveal"><time datetime="2027-06-05T16:00">16:00</time><span>The ceremony</span></li>
+          <li class="reveal"><time datetime="2027-06-05T17:00">17:00</time><span>Wedding dinner</span></li>
+          <li class="reveal"><time datetime="2027-06-05T22:30">22:30</time><span>Farewell</span></li>
+        </ol>
+      </section>
+
+      <section class="dress reveal" aria-labelledby="dress-title">
+        <h2 class="deco" id="dress-title">Dress code</h2>
+        <p class="smallcaps">We would be grateful if you joined us in our colours.</p>
+        <ul class="swatches">
+          <li><span class="swatch swatch--ivory"></span>Ivory</li>
+          <li><span class="swatch swatch--black"></span>Black</li>
+        </ul>
+      </section>
+
+      <section class="countdown reveal" aria-labelledby="count-title">
+        <h2 class="deco" id="count-title">Until we say I do</h2>
+        <div class="countdown__grid" role="timer" aria-live="off">
+          <div><strong data-count="days">000</strong><span>days</span></div>
+          <div><strong data-count="hours">00</strong><span>hours</span></div>
+          <div><strong data-count="minutes">00</strong><span>minutes</span></div>
+          <div><strong data-count="seconds">00</strong><span>seconds</span></div>
+        </div>
+      </section>
+
+      <section class="torn details" aria-labelledby="details-title">
+        <h2 class="deco deco--dark reveal" id="details-title">Details</h2>
+        <p class="smallcaps smallcaps--dark reveal"><b>Flowers:</b> sadly we won't be able to enjoy bouquets for long, so a bottle of wine or bubbles for our family cellar would delight us instead.</p>
+        <p class="smallcaps smallcaps--dark reveal"><b>Gifts:</b> we don't want you to worry over choosing one, so a contribution to our family fund would be warmly received.</p>
+        <p class="smallcaps smallcaps--dark reveal"><b>Reply:</b> kindly let us know you're coming by 1 May 2027.</p>
+        <a class="button button--dark reveal" href="mailto:hello@example.com?subject=Charlotte%20%26%20Theodore%20%E2%80%94%20RSVP">Reply to the invitation</a>
+        <img class="details__hands" src="./assets/hands-clasp.webp" alt="" width="1400" height="1045" loading="lazy" />
+        <p class="details__sign">With love, Charlotte &amp; Theodore</p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
