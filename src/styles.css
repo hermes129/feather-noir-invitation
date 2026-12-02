@@ -307,3 +307,146 @@ img { display: block; max-width: 100%; height: auto; }
   .js-armed .reveal { opacity: 1; transform: none; }
   .feather img { animation: none; }
 }
+
+/* ── Cover ──────────────────────────────────────────────────────────────── */
+.cover { display: none; }
+.js .cover {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 40%, #262626 0%, #111 70%);
+  color: var(--paper);
+  text-align: center;
+}
+.cover[hidden] { display: none !important; }
+body.is-locked { overflow: hidden; }
+main:focus { outline: none; }
+.cover__feathers { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.cover__inner { position: relative; padding: 24px; }
+.cover__eyebrow {
+  font-family: var(--deco);
+  font-size: clamp(18px, 2.4vw, 24px);
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  animation: cover-in 1.2s ease both 0.2s;
+}
+.cover__mono {
+  position: relative;
+  margin: 30px auto 24px;
+  font-family: var(--serif);
+  font-size: clamp(92px, 16vw, 150px);
+  line-height: 1;
+  letter-spacing: 0.02em;
+  animation: cover-in 1.4s ease both 0.45s;
+}
+.cover__mono span {
+  display: inline-block;
+  margin: 0 0.04em;
+  font-size: 0.6em;
+  vertical-align: 0.24em;
+  color: var(--grey);
+}
+/* Thin rules above and below the monogram, like a printed card. */
+.cover__mono::before, .cover__mono::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 46%;
+  height: 1px;
+  background: rgba(251, 250, 247, 0.5);
+  transform: translateX(-50%);
+}
+.cover__mono::before { top: -14px; }
+.cover__mono::after { bottom: -14px; }
+.cover__date {
+  font-family: var(--deco);
+  font-size: clamp(22px, 3vw, 30px);
+  letter-spacing: 0.14em;
+  animation: cover-in 1.2s ease both 0.7s;
+}
+.cover__open {
+  margin-top: 40px;
+  min-height: 50px;
+  padding: 0 30px;
+  border: 1px solid rgba(251, 250, 247, 0.85);
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--deco);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.25s ease, color 0.25s ease;
+  animation: cover-in 1.2s ease both 0.95s;
+}
+.cover__open:hover, .cover__open:focus-visible { background: var(--paper); color: var(--ink); outline: none; }
+@keyframes cover-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+.cover__feather { position: absolute; opacity: 0.85; animation: sway 7s ease-in-out infinite alternate; }
+/* The burst flies above the lifting cover. */
+.burst { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; }
+.burst img { position: absolute; left: 0; top: 0; will-change: transform, opacity; }
+
+/* ── Tablet and desktop ─────────────────────────────────────────────────────
+   The card widens into a two-column page: the venue beside the order of the
+   day, the dress code beside the countdown, and the details card set out as
+   a spread with its photograph. */
+@media (min-width: 760px) {
+  .card {
+    width: min(100% - 64px, 1120px);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+  .masthead, .hero, .greeting, .details { grid-column: 1 / -1; }
+  .masthead { padding: 56px 24px 40px; font-size: 28px; }
+  .hero { margin: 0 40px; }
+  .hero__light { padding: 96px 40px 150px; }
+  .hero__amp { font-size: clamp(220px, 26vw, 320px); top: 10px; }
+  .hero__names { font-size: clamp(56px, 6.6vw, 86px); }
+  .hero__hands { aspect-ratio: 2.3; margin-top: -170px; object-position: center 54%; }
+  .hero__day { margin-top: -70px; padding-bottom: 64px; }
+  .hero__label, .hero__date { font-size: clamp(30px, 3.4vw, 40px); }
+  .greeting { padding: 72px 18% 64px; }
+  .deco { font-size: clamp(34px, 3.6vw, 44px); }
+
+  .location { grid-column: 1; margin: 12px 20px 0 40px; }
+  .timing { grid-column: 2; padding: 50px 40px 20px 20px; }
+  .dress { grid-column: 1; padding: 70px 30px 40px 40px; }
+  .countdown { grid-column: 2; padding: 70px 40px 40px 20px; }
+  .countdown__grid strong { font-size: clamp(36px, 3.6vw, 48px); }
+
+  .card > .details { margin: 48px 40px 56px; padding: 64px 52px 0; }
+}
+@media (min-width: 760px) and (max-width: 1023px) {
+  .countdown .deco { font-size: 30px; }
+  .details__hands { margin: 30px -52px 0; width: calc(100% + 104px); }
+  .timeline time { font-size: 28px; }
+  .timeline li { gap: 34px; }
+  .timeline span { font-size: 16px; }
+  .countdown__grid span { font-size: 14px; }
+}
+
+/* The details spread needs a desktop's width; on a tablet it stays stacked. */
+@media (min-width: 1024px) {
+  .card > .details {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    column-gap: 52px;
+    align-items: start;
+  }
+  .details > :not(.details__hands):not(.details__sign) { grid-column: 1; }
+  .details .deco { text-align: left; }
+  .details .button { justify-self: start; }
+  .details__hands {
+    grid-column: 2;
+    grid-row: 1 / span 5;
+    align-self: center;
+    margin: 0 -52px 0 0;
+    width: calc(100% + 52px);
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 24%, #000 90%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 24%, #000 90%, transparent);
+  }
+  .details__sign { grid-column: 1 / -1; padding: 30px 0 64px; }
+}

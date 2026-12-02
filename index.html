@@ -7,9 +7,21 @@
     <title>Charlotte &amp; Theodore / Wedding Invitation</title>
     <meta name="description" content="Charlotte and Theodore are getting married on Saturday 5 June 2027. Placeholder invitation." />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <script>document.documentElement.classList.add('js');</script>
   </head>
   <body>
-    <main class="card" id="main">
+    <!-- The cover. Script locks the page behind it; without script it never
+         shows and the invitation simply reads from the top. -->
+    <div class="cover" id="cover">
+      <div class="cover__feathers" id="cover-feathers" aria-hidden="true"></div>
+      <div class="cover__inner">
+        <p class="cover__eyebrow">Wedding invitation</p>
+        <p class="cover__mono" aria-label="Charlotte and Theodore">C<span aria-hidden="true">&amp;</span>T</p>
+        <p class="cover__date">05 · 06 · 2027</p>
+        <button class="cover__open" id="open-invitation" type="button">Open the invitation</button>
+      </div>
+    </div>
+    <main class="card" id="main" tabindex="-1">
       <!-- Feathers drift across the dark sections. Decorative only. -->
       <div class="feathers" id="feathers" aria-hidden="true"></div>
       <div class="feathers feathers--front" id="feathers-front" aria-hidden="true"></div>
